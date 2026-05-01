@@ -198,7 +198,7 @@ CHIP_ERROR BLEManagerImpl::_Init()
 
     err = bt_enable(nullptr);
 
-    VerifyOrReturnError(err == 0, MapErrorZephyr(err));
+    VerifyOrReturnError(err == 0 || err == -EALREADY, MapErrorZephyr(err));
 
     settings_load();
 
@@ -212,7 +212,7 @@ CHIP_ERROR BLEManagerImpl::_Init()
     err = InitRandomStaticAddress(false, id);
     VerifyOrReturnError(err == 0 && id == kMatterBleIdentity, MapErrorZephyr(err));
     err = bt_enable(nullptr);
-    VerifyOrReturnError(err == 0, MapErrorZephyr(err));
+    VerifyOrReturnError(err == 0 || err == -EALREADY, MapErrorZephyr(err));
 #endif // CONFIG_BT_BONDABLE
 
     BLEAdvertisingArbiter::Init(static_cast<uint8_t>(id));
